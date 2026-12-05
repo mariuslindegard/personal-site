@@ -1,6 +1,4 @@
-import { Link } from 'react-router-dom'
 import FactoryField from '../components/FactoryField'
-import GoogleIcon from '../components/GoogleIcon'
 import LanguageToggle from '../components/LanguageToggle'
 import LocalClock from '../components/LocalClock'
 import Projects from '../components/Projects'
@@ -9,87 +7,24 @@ import About from '../components/About'
 import Section from '../components/Section'
 import SectionNav from '../components/SectionNav'
 import Socials from '../components/Socials'
-import { useAuth } from '../context/useAuth'
 import { useI18n } from '../i18n/useI18n'
-
-function Spinner() {
-  return (
-    <span
-      className="inline-block size-3.5 animate-spin rounded-full border-[1.5px] border-white/30 border-t-white/90"
-      aria-hidden="true"
-    />
-  )
-}
+import { DASHBOARD_URL } from '../lib/links'
 
 /**
- * Sign-in lives in the header: the dashboard is a private tool, so the landing
- * page no longer advertises it in the hero copy or asks visitors to log in.
+ * The private personal dashboard lives on its own Cloudflare deployment.
+ * Keep a single, low-key entry point in the header rather than embedding auth
+ * or dashboard UI into the public site.
  */
-function HeaderAuth() {
-  const { user, loading, configured, error, signInWithGoogle, clearError } =
-    useAuth()
+function HeaderLogin() {
   const { t } = useI18n()
 
-  if (loading) {
-    return (
-      <span
-        role="status"
-        aria-label={t.hero.restoring}
-        className="flex h-[34px] items-center gap-2 rounded-full border border-white/10 px-3.5 text-xs text-white/40"
-      >
-        <Spinner />
-      </span>
-    )
-  }
-
-  if (user) {
-    return (
-      <Link
-        to="/dashboard"
-        className="rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/80 backdrop-blur-sm transition hover:border-white/30 hover:text-white"
-      >
-        {t.nav.dashboard}
-      </Link>
-    )
-  }
-
   return (
-    <div className="relative">
-      <button
-        type="button"
-        onClick={signInWithGoogle}
-        disabled={!configured}
-        title={configured ? undefined : t.hero.hint}
-        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-sm text-white/80 backdrop-blur-sm transition hover:border-white/30 hover:bg-white/[0.1] hover:text-white disabled:cursor-not-allowed disabled:opacity-45"
-      >
-        <GoogleIcon className="size-3.5" />
-        {t.hero.signIn}
-      </button>
-
-      {/* Errors and the not-configured hint surface here rather than in the hero. */}
-      {error && (
-        <div
-          role="alert"
-          className="absolute right-0 z-40 mt-2 flex w-64 items-start gap-2 rounded-lg border border-red-400/25 bg-ink-900/95 px-3 py-2 text-xs text-red-200 shadow-xl backdrop-blur-md"
-        >
-          <span className="flex-1 leading-relaxed">{error}</span>
-          <button
-            type="button"
-            onClick={clearError}
-            aria-label={t.hero.dismiss}
-            className="text-red-200/60 transition hover:text-red-100"
-          >
-            ✕
-          </button>
-        </div>
-      )}
-
-      {!configured && !error && (
-        <div className="absolute right-0 z-40 mt-2 w-64 rounded-lg border border-amber-400/20 bg-ink-900/95 px-3 py-2 text-[11px] leading-relaxed text-amber-200/70 shadow-xl backdrop-blur-md">
-          {t.hero.hint}
-        </div>
-      )}
-    </div>
+    <a
+      href={DASHBOARD_URL}
+      className="rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-sm text-white/80 backdrop-blur-sm transition hover:border-white/30 hover:bg-white/[0.1] hover:text-white"
+    >
+      {t.nav.login}
+    </a>
   )
 }
 
@@ -126,7 +61,7 @@ export default function Landing() {
 
         <div className="flex items-center gap-2.5">
           <LanguageToggle />
-          <HeaderAuth />
+          <HeaderLogin />
         </div>
       </header>
 

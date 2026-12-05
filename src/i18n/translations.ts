@@ -23,7 +23,7 @@ export type Dict = {
     github: string
     about: string
     socials: string
-    dashboard: string
+    login: string
     sections: string
   }
   hero: {
@@ -34,11 +34,7 @@ export type Dict = {
     titleTop: string
     titleAccent: string
     subtitle: string
-    signIn: string
-    restoring: string
     scroll: string
-    hint: string
-    dismiss: string
   }
   projects: {
     eyebrow: string
@@ -97,7 +93,7 @@ export const en: Dict = {
     github: 'GitHub',
     about: 'About',
     socials: 'Socials',
-    dashboard: 'Dashboard',
+    login: 'Login',
     sections: 'Sections',
   },
   hero: {
@@ -106,11 +102,7 @@ export const en: Dict = {
     titleTop: 'Welcome to my',
     titleAccent: 'corner of the internet',
     subtitle: 'Scroll on to see what I have built.',
-    signIn: 'Sign in with Google',
-    restoring: 'Restoring session…',
     scroll: 'Scroll',
-    hint: 'Firebase isn’t configured yet. Copy .env.example to .env.local and add your keys, then restart the dev server.',
-    dismiss: 'Dismiss error',
   },
   projects: {
     eyebrow: '~/projects',
@@ -206,7 +198,7 @@ export const no: Dict = {
     github: 'GitHub',
     about: 'Om meg',
     socials: 'Sosiale medier',
-    dashboard: 'Dashbord',
+    login: 'Logg inn',
     sections: 'Seksjoner',
   },
   hero: {
@@ -215,11 +207,7 @@ export const no: Dict = {
     titleTop: 'Velkommen til mitt',
     titleAccent: 'internett hjørne',
     subtitle: 'Bla videre for å se hva jeg har bygget.',
-    signIn: 'Logg inn med Google',
-    restoring: 'Gjenoppretter økt…',
     scroll: 'Bla',
-    hint: 'Firebase er ikke konfigurert ennå. Kopier .env.example til .env.local, fyll inn nøklene og start utviklingsserveren på nytt.',
-    dismiss: 'Lukk feilmelding',
   },
   projects: {
     eyebrow: '~/prosjekter',

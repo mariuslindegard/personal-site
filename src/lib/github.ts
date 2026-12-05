@@ -55,7 +55,7 @@ const FALLBACK_PROFILE: GhProfile = {
 const FALLBACK_REPOS: GhRepo[] = [
   {
     name: 'personal-site',
-    description: 'Personal webpage with Google SSO login (Firebase Auth)',
+    description: 'Personal website for projects, code and contact',
     language: 'TypeScript',
     stargazers_count: 0,
     html_url: `${GITHUB_PROFILE_URL}/personal-site`,

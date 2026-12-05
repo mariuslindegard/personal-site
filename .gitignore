@@ -23,7 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 
-# Local env files (Firebase keys)
+# Local env files
 .env
 .env.*
 !.env.example
