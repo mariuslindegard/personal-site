@@ -45,9 +45,9 @@ export default function LocalClock({ label, title }: LocalClockProps) {
   }, [])
 
   return (
-    <span title={title} className="whitespace-nowrap">
-      <span className="text-white/40">{label}</span>{' '}
-      <span className="tabular-nums text-white/75">{time}</span>
+    <span title={title} className="clock">
+      <span className="city">{label}</span>{' '}
+      <span className="time">{time}</span>
     </span>
   )
 }

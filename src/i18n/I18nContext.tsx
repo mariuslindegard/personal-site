@@ -1,22 +1,13 @@
 import {
-  createContext,
   useCallback,
   useEffect,
   useMemo,
   useState,
   type ReactNode,
 } from 'react'
-import { dictionaries, type Dict, type Lang } from './translations'
+import { dictionaries, type Lang } from './translations'
 
-export type I18nContextValue = {
-  lang: Lang
-  /** Dictionary for the active language. */
-  t: Dict
-  setLang: (lang: Lang) => void
-  toggleLang: () => void
-}
-
-export const I18nContext = createContext<I18nContextValue | null>(null)
+import { I18nContext, type I18nContextValue } from './useI18n'
 
 const STORAGE_KEY = 'marius.lang'
 
@@ -39,7 +30,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(detectLang)
 
   useEffect(() => {
-    document.documentElement.lang = lang
+    document.documentElement.lang = lang === 'no' ? 'nb' : 'en'
     try {
       window.localStorage.setItem(STORAGE_KEY, lang)
     } catch {

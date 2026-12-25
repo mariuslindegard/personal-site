@@ -1,299 +1,114 @@
 export type Lang = 'en' | 'no'
+export const sections = ['home', 'projects', 'github', 'about', 'socials'] as const
+export type SectionId = (typeof sections)[number]
+export const projects = ['lectilo', 'vivolab', 'kichat'] as const
+export type ProjectId = (typeof projects)[number]
 
-export type ProjectItem = {
-  id: string
-  /** Folder name shown in the file tree. */
-  dir: string
-  name: string
-  status: string
-  tagline: string
-  description: string
-  tags: string[]
-  url: string
-  dashboard: string
-  /** Filenames listed under the folder in the tree. */
-  files: string[]
+type Showcase = {
+  summary: string
+  body: string
+  preview: string
 }
 
 export type Dict = {
-  langToggle: { aria: string }
-  nav: {
-    home: string
-    projects: string
-    github: string
-    about: string
-    socials: string
-    login: string
-    sections: string
-  }
-  hero: {
-    /** Short timezone label shown next to the live clock. */
-    clockLabel: string
-    /** Tooltip for the live clock. */
-    clockTitle: string
-    titleTop: string
-    titleAccent: string
-    subtitle: string
-    scroll: string
-  }
-  projects: {
-    eyebrow: string
-    heading: string
-    subtitle: string
-    treeHint: string
-    openSite: string
-    openDashboard: string
-    newTab: string
-    alt: string
-    more: string
-    items: ProjectItem[]
-  }
-  github: {
-    eyebrow: string
-    heading: string
-    subtitle: string
-    openProfile: string
-    viewAll: string
-    reposHeading: string
-    repositories: string
-    followers: string
-    following: string
-    noDescription: string
-    updated: string
-    cached: string
-  }
-  about: {
-    eyebrow: string
-    heading: string
-    intro: string
-    likesLabel: string
-    likes: string[]
-    photoAlt: string
-    contactHeading: string
-    contactBody: string
-    emailLabel: string
-    phoneLabel: string
-  }
-  socials: {
-    eyebrow: string
-    heading: string
-    subtitle: string
-    linkedin: { label: string; handle: string; note: string }
-    instagram: { label: string; handle: string; note: string }
-    github: { label: string; handle: string; note: string }
-    footer: string
-  }
+  nav: Record<SectionId, string>
+  projects: Record<ProjectId, Showcase>
+  intro: string
+  clock: string
+  commands: string
+  go: string
+  search: string
+  noMatch: string
+  close: string
+  language: string
+  visit: string
+  latest: string
+  cached: string
+  bio: string
+  outside: string
+  photo: string
+  pause: string
+  play: string
+  top: string
+  skip: string
 }
 
-export const en: Dict = {
-  langToggle: { aria: 'Change language' },
-  nav: {
-    home: 'Home',
-    projects: 'Projects',
-    github: 'GitHub',
-    about: 'About',
-    socials: 'Socials',
-    login: 'Login',
-    sections: 'Sections',
-  },
-  hero: {
-    clockLabel: 'Oslo',
-    clockTitle: 'Local time in Oslo',
-    titleTop: 'Welcome to my',
-    titleAccent: 'corner of the internet',
-    subtitle: 'Scroll on to see what I have built.',
-    scroll: 'Scroll',
-  },
+const en: Dict = {
+  nav: { home: 'Home', projects: 'Projects', github: 'GitHub', about: 'About me', socials: 'Contact' },
+  intro: 'I build software and automate the parts I’d rather not do twice.',
+  clock: 'Local time in Oslo',
+  commands: 'Commands',
+  go: 'Go to',
+  search: 'Search commands…',
+  noMatch: 'No matches. Try a project name.',
+  close: 'Close',
+  language: 'Switch to Norwegian',
+  visit: 'Visit site',
+  latest: 'Recently updated repositories',
+  cached: 'Showing a saved snapshot. GitHub is unavailable.',
+  bio: 'I like taking systems apart to see how they work. I’m especially drawn to logistics, from the way a parcel moves through a warehouse to the way a request travels through a network.',
+  outside: 'Away from the keyboard, you’ll usually find me out hiking or riding my motorcycle.',
+  photo: 'Marius outdoors with a backpack',
+  pause: 'Pause background motion',
+  play: 'Resume background motion',
+  top: 'Back to top',
+  skip: 'Skip to projects',
   projects: {
-    eyebrow: '~/projects',
-    heading: 'Projects',
-    subtitle:
-      'A file-system view of what I build and run. Pick an entry to preview it.',
-    treeHint: 'ls ~/projects',
-    openSite: 'Open site',
-    openDashboard: 'Dashboard',
-    newTab: 'opens in a new tab',
-    alt: 'Screenshot of the KI Chat website',
-    more: 'more soon',
-    items: [
-      {
-        id: 'kichat',
-        dir: 'kichat',
-        name: 'KI Chat',
-        status: 'live',
-        tagline: 'AI-powered customer service',
-        description:
-          'A chatbot platform that answers your customers from your own website content, so routine enquiries never reach the inbox. Live on a customer site in under 12 minutes, with a dashboard for conversations, leads and booking.',
-        tags: ['AI', 'SaaS', 'Chatbot'],
-        url: 'https://kichat.no',
-        dashboard: 'https://dashboard.kichat.no',
-        files: ['kichat.no', 'dashboard.kichat.no'],
-      },
-    ],
-  },
-  github: {
-    eyebrow: '~/github',
-    heading: 'GitHub',
-    subtitle:
-      'Public repositories and the code behind the things on this page.',
-    openProfile: 'Open profile',
-    viewAll: 'View all repositories',
-    reposHeading: 'Recently pushed',
-    repositories: 'Repositories',
-    followers: 'Followers',
-    following: 'Following',
-    noDescription: 'No description yet.',
-    updated: 'Updated',
-    cached: 'Showing a cached snapshot — the GitHub API is unreachable right now.',
-  },
-  about: {
-    eyebrow: '~/about',
-    heading: 'About me',
-    intro:
-      'I build software and systems, and I like to understand how things work all the way down. If it can be taken apart, automated or self-hosted, I am probably already reading about it.',
-    likesLabel: 'What I like',
-    likes: [
-      'Nature',
-      'Hikes',
-      'Programming',
-      'Systems',
-      'Motorcycles',
-      'People',
-    ],
-    photoAlt: 'Marius outdoors, wearing a backpack',
-    contactHeading: 'Want to work with me?',
-    contactBody:
-      'I am open to interesting projects, collaborations and good conversations. The fastest way to reach me is by email.',
-    emailLabel: 'Email',
-    phoneLabel: 'Phone',
-  },
-  socials: {
-    eyebrow: '~/socials',
-    heading: 'Socials',
-    subtitle: 'The usual places — come say hello.',
-    linkedin: {
-      label: 'LinkedIn',
-      handle: 'Marius Berg Lindegård',
-      note: 'Work, projects and the occasional update.',
+    lectilo: {
+      summary: 'Study planner for students',
+      body: 'I built Lectilo to keep a semester in one place. Each course brings together its reading list, timetable and notes, so you can pick up on the web where you left off on your iPad or iPhone.',
+      preview: 'Illustration of an open book and a course reading list',
     },
-    instagram: {
-      label: 'Instagram',
-      handle: '@marius_lindegaard',
-      note: 'Everything else.',
+    vivolab: {
+      summary: 'Workout and habit tracking',
+      body: 'Vivolab brings workout routines and everyday habits into one training log. An AI coach helps you review your progress and plan your next session.',
+      preview: 'Illustration of a week of activity and a pulse trace',
     },
-    github: {
-      label: 'GitHub',
-      handle: '@mariuslindegard',
-      note: 'Code, side projects and experiments.',
+    kichat: {
+      summary: 'AI customer support',
+      body: 'KI Chat answers customer questions using the information already on a company’s website. The team can review conversations, follow up on leads and manage bookings in one place.',
+      preview: 'Screenshot of the KI Chat website',
     },
-    footer: '© 2026 Marius Berg Lindegård',
   },
 }
 
-export const no: Dict = {
-  langToggle: { aria: 'Bytt språk' },
-  nav: {
-    home: 'Hjem',
-    projects: 'Prosjekter',
-    github: 'GitHub',
-    about: 'Om meg',
-    socials: 'Sosiale medier',
-    login: 'Logg inn',
-    sections: 'Seksjoner',
-  },
-  hero: {
-    clockLabel: 'Oslo',
-    clockTitle: 'Lokal tid i Oslo',
-    titleTop: 'Velkommen til mitt',
-    titleAccent: 'internett hjørne',
-    subtitle: 'Bla videre for å se hva jeg har bygget.',
-    scroll: 'Bla',
-  },
+const no: Dict = {
+  nav: { home: 'Hjem', projects: 'Prosjekter', github: 'GitHub', about: 'Om meg', socials: 'Kontakt' },
+  intro: 'Jeg lager programvare og automatiserer det jeg helst slipper å gjøre to ganger.',
+  clock: 'Lokal tid i Oslo',
+  commands: 'Kommandoer',
+  go: 'Gå til',
+  search: 'Søk i kommandoer…',
+  noMatch: 'Ingen treff. Prøv navnet på et prosjekt.',
+  close: 'Lukk',
+  language: 'Bytt til engelsk',
+  visit: 'Besøk nettstedet',
+  latest: 'Nylig oppdaterte kodebaser',
+  cached: 'Viser en lagret kopi. GitHub er utilgjengelig.',
+  bio: 'Jeg liker å plukke fra hverandre systemer for å forstå hvordan de virker. Jeg er særlig opptatt av logistikk, fra veien en pakke tar gjennom et lager til hvordan en forespørsel finner fram i et nettverk.',
+  outside: 'Når jeg tar fri fra skjermen, er jeg gjerne på tur i fjellet eller ute på motorsykkelen.',
+  photo: 'Marius på tur med ryggsekk',
+  pause: 'Sett bakgrunnsanimasjonen på pause',
+  play: 'Start bakgrunnsanimasjonen igjen',
+  top: 'Til toppen',
+  skip: 'Hopp til prosjekter',
   projects: {
-    eyebrow: '~/prosjekter',
-    heading: 'Prosjekter',
-    subtitle:
-      'Et filsystem-aktig innblikk i det jeg bygger og drifter. Velg en oppføring for å se nærmere på den.',
-    treeHint: 'ls ~/prosjekter',
-    openSite: 'Åpne nettsted',
-    openDashboard: 'Dashbord',
-    newTab: 'åpnes i ny fane',
-    alt: 'Skjermbilde av nettstedet KI Chat',
-    more: 'mer kommer',
-    items: [
-      {
-        id: 'kichat',
-        dir: 'kichat',
-        name: 'KI Chat',
-        status: 'live',
-        tagline: 'AI-drevet kundeservice',
-        description:
-          'En chatbotplattform som svarer kundene dine ut fra innholdet på din egen nettside, slik at rutinehenvendelser aldri når innboksen. Live på kundens nettside på under 12 minutter, med dashbord for samtaler, leads og booking.',
-        tags: ['KI', 'SaaS', 'Chatbot'],
-        url: 'https://kichat.no',
-        dashboard: 'https://dashboard.kichat.no',
-        files: ['kichat.no', 'dashboard.kichat.no'],
-      },
-    ],
-  },
-  github: {
-    eyebrow: '~/github',
-    heading: 'GitHub',
-    subtitle:
-      'Offentlige repositorier og koden bak tingene på denne siden.',
-    openProfile: 'Åpne profil',
-    viewAll: 'Se alle repositorier',
-    reposHeading: 'Nylig pushet',
-    repositories: 'Repositorier',
-    followers: 'Følgere',
-    following: 'Følger',
-    noDescription: 'Ingen beskrivelse ennå.',
-    updated: 'Oppdatert',
-    cached:
-      'Viser et mellomlagret øyeblikksbilde — GitHub-API-et er utilgjengelig akkurat nå.',
-  },
-  about: {
-    eyebrow: '~/om-meg',
-    heading: 'Om meg',
-    intro:
-      'Jeg bygger programvare og systemer, og liker å forstå hvordan ting henger sammen helt ned til bunnen. Hvis det kan tas fra hverandre, automatiseres eller driftes selv, har jeg sannsynligvis allerede lest om det.',
-    likesLabel: 'Det jeg liker',
-    likes: [
-      'Natur',
-      'Fjellturer',
-      'Programmering',
-      'Systemer',
-      'Motorsykler',
-      'Mennesker',
-    ],
-    photoAlt: 'Marius utendørs, med ryggsekk',
-    contactHeading: 'Vil du jobbe med meg?',
-    contactBody:
-      'Jeg er åpen for interessante prosjekter, samarbeid og gode samtaler. Raskeste vei til meg er e-post.',
-    emailLabel: 'E-post',
-    phoneLabel: 'Telefon',
-  },
-  socials: {
-    eyebrow: '~/sosiale',
-    heading: 'Sosiale medier',
-    subtitle: 'De vanlige stedene — si gjerne hei.',
-    linkedin: {
-      label: 'LinkedIn',
-      handle: 'Marius Berg Lindegård',
-      note: 'Jobb, prosjekter og en og annen oppdatering.',
+    lectilo: {
+      summary: 'Studieplanlegger for studenter',
+      body: 'Jeg laget Lectilo for å samle hele semesteret på ett sted. Hvert emne har sin egen pensumliste, timeplan og notater. Du kan fortsette på nett der du slapp på iPad eller iPhone.',
+      preview: 'Illustrasjon av en åpen bok og en pensumliste',
     },
-    instagram: {
-      label: 'Instagram',
-      handle: '@marius_lindegaard',
-      note: 'Alt det andre.',
+    vivolab: {
+      summary: 'Trening og vaner',
+      body: 'Vivolab samler treningsprogrammer og daglige vaner i én logg. En KI-trener hjelper deg med å følge med på framgangen og planlegge neste økt.',
+      preview: 'Illustrasjon av en uke med aktivitet og en pulskurve',
     },
-    github: {
-      label: 'GitHub',
-      handle: '@mariuslindegard',
-      note: 'Kode, sideprosjekter og eksperimenter.',
+    kichat: {
+      summary: 'Kundeservice med KI',
+      body: 'KI Chat svarer på spørsmål fra kunder med utgangspunkt i innholdet på bedriftens nettside. Teamet kan lese samtaler, følge opp mulige kunder og håndtere bestillinger på ett sted.',
+      preview: 'Skjermbilde av nettstedet til KI Chat',
     },
-    footer: '© 2026 Marius Berg Lindegård',
   },
 }
 
-export const dictionaries: Record<Lang, Dict> = { en, no }
+export const dictionaries = { en, no }

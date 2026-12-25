@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r=".85" fill="#64cbb2" opacity=".36"/></pattern>
+    <linearGradient id="bar" x2="0" y2="1"><stop stop-color="#2f826f"/><stop offset="1" stop-color="#10302f"/></linearGradient>
+  </defs>
+  <rect width="400" height="240" fill="#0b1c23"/><rect width="400" height="240" fill="url(#dots)"/>
+  <g stroke="#6cd3ae" stroke-width="1" fill="url(#bar)" opacity=".78">
+    <rect x="70" y="134" width="20" height="58" rx="5"/><rect x="110" y="104" width="20" height="88" rx="5"/>
+    <rect x="150" y="72" width="20" height="120" rx="5"/><rect x="190" y="120" width="20" height="72" rx="5"/>
+    <rect x="230" y="94" width="20" height="98" rx="5"/><rect x="270" y="60" width="20" height="132" rx="5"/>
+    <rect x="310" y="105" width="20" height="87" rx="5"/>
+  </g>
+  <path d="M32 122h74l18-32 22 48 27-95 33 125 23-68 14 22h48l21-44 18 44h38" stroke="#8affd0" fill="none" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="312" cy="78" r="5" fill="#caffea"/>
+</svg>
